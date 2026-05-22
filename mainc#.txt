@@ -1,0 +1,47 @@
+using System;
+
+namespace DigitSumOfAge
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            /* Example (commented out):
+            int year    = GetBirthYear();
+            bool isAdult = IsAdult();
+            Console.WriteLine(year); */
+
+            PrintDigitSum();
+            Console.ReadLine();
+        }
+
+        private static void PrintDigitSum()
+        {
+            int age        = CalculateAge();
+            int tens       = age / 10;   // Tens digit
+            int ones       = age % 10;   // Ones digit
+
+            Console.WriteLine("My age is " + age);
+            Console.WriteLine("Sum of digits: " + (tens + ones));
+        }
+
+        // Check if user is 18 or older
+        private static bool IsAdult()
+        {
+            return CalculateAge() >= 18;
+        }
+
+        // Calculate age from birth year
+        private static int CalculateAge()
+        {
+            return DateTime.Today.Year - GetBirthYear();
+        }
+
+        // Get birth year from user
+        private static int GetBirthYear()
+        {
+            Console.WriteLine("Enter your birth year:");
+            return Convert.ToInt32(Console.ReadLine());
+        }
+    }
+}
